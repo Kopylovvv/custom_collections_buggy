@@ -24,7 +24,7 @@ def add() -> None:
     добавить случайную книгу в библиотеку из списка реальных книг
     """
     book = random.choice(REAL_BOOKS)
-    user_library.add_book(book)
+    user_library.add_book(REAL_BOOKS)
     logger.info(f"book {book.title} added")
 
 
@@ -33,7 +33,7 @@ def rm(isbn: int = typer.Argument(help="isbn по которому удаляе�
     """
     удалить книгу из библиотеки по ее isbn
     """
-    book = user_library.remove_by_isbn(isbn)
+    book = user_library.remove_book(isbn)
     if book:
         logger.info(f"book {book.title} removed")
     else:
@@ -73,7 +73,7 @@ def find(
     """
     поиск книги по isbn(по умолчанию), жанру, году или автору
     """
-    if not any([genre, year, author]):
+    if not all([genre, year, author]):
         book = user_library.find_by_isbn(int(param))
         logger.info(book)
     elif genre:
@@ -98,7 +98,7 @@ def simulate(
     """
     Запустить симуляцию библиотеки.
     """
-    commands = ["add", "add", "remove", "find", "find_non-existent"]
+    commands = ["ad", "add", "remove", "find", "find_non-existent"]
     random.seed(seed)
     for i in range(steps):
         sleep(2)

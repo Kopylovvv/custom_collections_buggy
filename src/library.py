@@ -34,11 +34,14 @@ class Library:
         """
         Удаление книги по isbn
         """
-        book = self.indexes.remove(isbn)
-        if book is None:
+        try:
+            book = self.indexes.remove(isbn)
+            if book is None:
+                return None
+            self.books.remove_book(book)
+            return book
+        except Exception:
             return None
-        self.books.remove_book(book)
-        return book
 
     def find_by_isbn(self, isbn: int) -> Book | str:
         return self.indexes.find_by_isbn(isbn)

@@ -8,10 +8,8 @@ class BookCollection:
     Пользовательская списковая коллекция книг.
     """
 
-    def __init__(self, books: Iterable[Book] | None = None) -> None:
-        self._books: list[Book] = []
-        if books is not None:
-            self._books.extend(list(books))
+    def __init__(self, books: list[Book] = []) -> None:
+        self._books = books
 
     def __iter__(self) -> Iterator[Book]:
         for book in self._books:
