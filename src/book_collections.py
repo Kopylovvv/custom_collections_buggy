@@ -1,6 +1,6 @@
 from typing import Iterable, Iterator
 
-from .models import Book
+from models import Book
 
 
 class BookCollection:

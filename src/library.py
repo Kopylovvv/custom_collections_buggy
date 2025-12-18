@@ -1,7 +1,7 @@
 from typing import Iterable
 
-from .collections import BookCollection, IndexDict
-from .models import Book
+from book_collections import BookCollection, IndexDict
+from models import Book
 
 
 class Library:

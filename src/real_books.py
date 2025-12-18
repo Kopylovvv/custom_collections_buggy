@@ -1,4 +1,4 @@
-from .models import Book
+from models import Book
 
 REAL_BOOKS: list[Book] = [
     Book("1984", "George Orwell", 1949, "Dystopia", 9780451524935),

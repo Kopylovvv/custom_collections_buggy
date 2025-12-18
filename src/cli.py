@@ -4,9 +4,9 @@ from time import sleep
 import typer
 import click_shell
 
-from .library import Library
-from .real_books import REAL_BOOKS
-from .logger import logger
+from library import Library
+from real_books import REAL_BOOKS
+from logger import logger
 
 app = typer.Typer(help="CLI для работы с библиотекой и симуляцией.")
 user_library = Library()
@@ -129,3 +129,6 @@ def simulate(
                 logger.info(f"searching the book by isbn {isbn}")
                 sleep(1)
                 logger.info(user_library.find_by_isbn(isbn))
+
+
+simulate(20, 1)
